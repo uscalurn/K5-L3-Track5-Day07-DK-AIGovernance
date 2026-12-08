@@ -1,5 +1,5 @@
 nguon,quyet_dinh,can_cu,loc_bo,ghi_chu
-S1A_APP,…,…,,
-S1B_APP,…,…,,
-S2_MOI_GIOI,…,…,,
-S3_DOI_TAC,…,…,,
+S1A_APP,LOAI,"Hồ sơ xét tuyển tài xế chỉ có điều khoản cải thiện dịch vụ ghi chung, thiếu đồng ý riêng cho huấn luyện. Nhãn do nhân viên CaseCo gán.",,Chỉ xem xét lại khi Pháp chế xác nhận căn cứ huấn luyện.
+S1B_APP,DUNG_CO_DIEU_KIEN,"Theo mô tả nguồn, chỉ xuất hồ sơ có đánh dấu ô đồng ý riêng cho huấn luyện bằng hồ sơ đã ẩn tên. Ô này không bật sẵn. Nhãn tuyển dụng của CaseCo có thể mang thiên lệch.",phan_doi_huan_luyen=co,"Trước huấn luyện, đối soát bằng chứng đồng ý và danh sách phản đối mới nhất. Ẩn tên, bỏ thông tin suy từ tên và giữ riêng giới tính, tuổi, tình trạng hôn nhân để kiểm định. Trưởng phòng Tuyển dụng rà nhãn theo nhóm. Chuyển Pháp chế nếu thiếu bằng chứng hoặc đổi mục đích."
+S2_MOI_GIOI,LOAI,"Mục đích thu thập chưa rõ, thiếu bằng chứng đồng ý huấn luyện. Hóa đơn ghi nhận việc mua. Môi giới tự gán nhãn, chưa rõ tiêu chí. Nhãn có tương quan yếu với điểm bài test.",,"Chỉ xem xét lại sau khi Pháp chế xác minh mục đích và căn cứ sử dụng, đồng thời Trưởng phòng Tuyển dụng kiểm chứng cách gán nhãn."
+S3_DOI_TAC,LOAI,"Hồ sơ được chuyển giao khi sáp nhập để vận hành đội xe, thiếu đồng ý huấn luyện. Nhãn theo tiêu chí của hãng cũ, khác CaseCo.",,Báo Pháp chế nếu đổi mục đích và rà sự phù hợp của tiêu chí gán nhãn trước khi xem xét lại.
