@@ -91,3 +91,12 @@ AI hỗ trợ phân tích, soạn thảo và đề xuất kiểm soát. Nội du
 Kết quả: 11/11 lệnh kiểm tra Ngày 7 đạt, bao gồm Lab 7 và Capstone.
 
 - **Lượt sửa và rà soát của `NguyenQuangDao`:** AI hỗ trợ rà soát và đề xuất chỉnh sửa cho các tệp thuộc phần `NguyenQuangDao` (`ngay-07/yeu-cau-kiem-duoc.csv` Y1–Y4, `ngay-07/quyet-dinh-thuoc-tinh.csv`, `ngay-07/risk-register.csv` R01–R11, câu 3–4 & câu hỏi Ngày 8 trong `ngay-07/lab-7.md`, các mục cá nhân trong `capstone/van-hanh/charter-v0.md` và `TEAM.md`), đối chiếu trực tiếp với `du-lieu/*`, `ket-qua/so-lieu-datasheet.md`, `docs/handouts/18-huong-dan-lab-7.md`, trích dẫn DPIA Ngày 6 (`e914098`), Luật 134/2025/QH15 (Điều 11 khoản 1, 5) và NĐ 142/2026/NĐ-CP (Điều 6, 9). Phần sửa này **chờ `NguyenQuangDao` tự kiểm tra, đối chiếu slide Ngày 7 (không có tệp slide trong repo) và tự xác nhận**; việc đọc chéo chính thức của `NguyenQuangDao` đối với Y5–Y6, sáu sự cố (`su-co.csv`), phân loại luật (`danh-muc-ai.csv`) và phần của `nguyenquangtiep` cũng **đang chờ xác nhận** (lưu ý khi đọc chéo: kiểm tra lại S5 trong `su-co.csv` về `CONFABULATION` vs `RMF_VALID_RELIABLE` theo slide Ngày 7, và các giả định nhận biết AI / trạng thái DPIA chờ phê duyệt trong `danh-muc-ai.csv`).
+
+#### Rà soát audit – phần @nguyenquangtiep
+
+- Đối chiếu K1–K8, M1–M2, 14 phản hồi khảo sát và 4 Shadow AI với dữ liệu gốc; đồng ý với cách phân loại và ánh xạ hiện tại.
+- Datasheet khớp số liệu 977 hồ sơ và quyết định 15 thuộc tính. Chưa có bằng chứng hoàn thành tiền xử lý hoặc phê duyệt huấn luyện.
+- Đã điều chỉnh A06, A08, A10, A11 theo khảo sát và DPIA Ngày 6; phân biệt thiết kế gốc, điều kiện đề xuất và trạng thái thực tế.
+- Đồng ý với Y5–Y6 là điều kiện trước huấn luyện, nhưng không thay thế kiểm định công bằng theo Y1.
+- Đồng ý với hướng kiểm soát sáu sự cố AI; mức rủi ro pháp lý còn phụ thuộc vào phạm vi và giả định sử dụng, cần nhóm trưởng xác nhận.
+- ChatGPT hỗ trợ phân tích audit, đối chiếu nguồn và đề xuất chỉnh sửa. Thành viên chịu trách nhiệm kiểm chứng nội dung trước khi chốt.
