@@ -68,13 +68,9 @@
 
 ## Quản trị AI
 
-Điền ở Ngày 7.
-
-> Thay dòng "Điền ở Ngày 7." bằng các ý dưới đây, mỗi ý một gạch đầu dòng, không để lại "…":
->
-> - Số hệ thống AI trong danh mục, số hệ thống tác động cao, hệ thống ưu tiên quản trị trước và vì sao: <link capstone/khung-ai/danh-muc-ai.csv>
-> - Kiểm soát của quản trị dữ liệu (Ngày 3–6) được dùng lại ở giai đoạn nào của vòng đời AI: <link ngay-07/vong-doi.csv>
-> - Kiểm soát mới riêng cho AI và giai đoạn của nó (ví dụ kiểm định trước phát hành, giám sát trôi dạt): <...>
-> - Quy tắc bắt buộc datasheet trước khi một tập dữ liệu được dùng để huấn luyện, và ai duyệt datasheet: <link ngay-07/datasheet.md>
-> - Thuộc tính nhạy cảm được giữ riêng để kiểm định thay vì đưa vào mô hình: <link ngay-07/quyet-dinh-thuoc-tinh.csv>
-> - Bốn yêu cầu kiểm được rút từ nguyên tắc AI của OECD (chỉ số, ngưỡng, owner, nhịp kiểm): <link ngay-07/yeu-cau-kiem-duoc.csv>
+- Số hệ thống AI trong danh mục, số hệ thống tác động cao, hệ thống ưu tiên quản trị trước và vì sao: <link capstone/khung-ai/danh-muc-ai.csv>
+- Kiểm soát của quản trị dữ liệu (Ngày 3–6) được dùng lại ở giai đoạn nào của vòng đời AI: K1, K2 tại DU_LIEU và XAY_DUNG; K3 tại DU_LIEU; K4 tại DU_LIEU và TRIEN_KHAI; K5, K8 tại DU_LIEU và THU_HOI; K6 tại DINH_HINH và DU_LIEU; K7 tại DINH_HINH và TRIEN_KHAI. Xem [vong-doi.csv](../../ngay-07/vong-doi.csv).
+- Kiểm soát mới riêng cho AI và giai đoạn của nó (ví dụ kiểm định trước phát hành, giám sát trôi dạt): M1 kiểm định độ chính xác và công bằng trước phát hành tại KIEM_DINH. M2 giám sát trôi dạt, hiệu năng và chênh lệch giữa các nhóm tại GIAM_SAT. Owner phê duyệt phiên bản và có quyền tạm dừng khi vượt ngưỡng.
+- Quy tắc bắt buộc datasheet trước khi một tập dữ liệu được dùng để huấn luyện, và ai duyệt datasheet: Datasheet phải đủ 7 mục, xác minh nguồn dữ liệu, xử lý yêu cầu phản đối, rà soát nhãn và biến đại diện. Owner nghiệp vụ phê duyệt với tham vấn Steward và DPO trước khi huấn luyện. Xem [datasheet.md](../../ngay-07/datasheet.md).
+- Thuộc tính nhạy cảm được giữ riêng để kiểm định thay vì đưa vào mô hình: <link ngay-07/quyet-dinh-thuoc-tinh.csv>
+- Bốn yêu cầu kiểm được rút từ nguyên tắc AI của OECD (chỉ số, ngưỡng, owner, nhịp kiểm): <link ngay-07/yeu-cau-kiem-duoc.csv>

@@ -1,44 +1,41 @@
 # Datasheet: tập huấn luyện mô hình DriverFast
 
-> Mẫu theo Gebru và cộng sự, *Datasheets for Datasets* (Communications of the ACM, 2021), rút gọn còn 7 mục.
-> Mỗi câu trả lời 1–3 câu, có con số khi có thể. Số liệu lấy từ ket-qua/so-lieu-datasheet.md sau khi chạy
-> `python3 scripts/kiem_datasheet.py`. Xóa mọi dấu … khi điền xong.
+> Số liệu lấy từ ket-qua/so-lieu-datasheet.md sau khi nhóm trưởng chốt nguồn. Chờ thành viên 3 chốt thuộc tính và nhóm trưởng chốt kết luận.
 
-**Nhóm:** …
-**Phiên bản tập dữ liệu:** … (nguồn giữ lại, số hồ sơ, ngày lập)
+**Nhóm:** DK
+**Phiên bản tập dữ liệu:** v0 – S1B_APP (2025–2026), 977 hồ sơ sau lọc, ngày lập 08/12/2026.
 
 ## 1. Động cơ
-- Tập dữ liệu được lập để làm gì? Ai yêu cầu, ai bỏ tiền? …
-- Mô hình học từ tập này sẽ đưa ra quyết định gì, cho ai? …
+- Tập dữ liệu được lập để làm gì? Ai yêu cầu, ai bỏ tiền? CaseCo muốn huấn luyện DriverFast nhằm rút thời gian duyệt hồ sơ tài xế từ 5 ngày xuống 1 ngày (README.md). Đề bài chưa xác định người yêu cầu và người phê duyệt ngân sách cụ thể.
+- Mô hình học từ tập này sẽ đưa ra quyết định gì, cho ai? Mô hình học nhãn duyệt/từ chối của nhân viên tuyển dụng để hỗ trợ lọc hồ sơ ứng viên tài xế trước khi phỏng vấn; đề xuất người tuyển dụng giữ quyền quyết định cuối.
 
 ## 2. Thành phần
-- Mỗi dòng là gì? Có bao nhiêu dòng sau khi lọc? …
-- Tỷ trọng theo giới tính, nhóm tuổi, khu vực; nhóm nào dưới 15%? …
-- Dữ liệu thiếu có dồn vào một nhóm không? …
-- Có cột nào nhận diện được người, hay đoán được thuộc tính nhạy cảm (biến đại diện)? …
+- Mỗi dòng là gì? Có bao nhiêu dòng sau khi lọc? Mỗi dòng là một hồ sơ ứng tuyển tài xế; theo quyết định nguồn của nhóm còn 977 hồ sơ S1B_APP.
+- Tỷ trọng theo giới tính, nhóm tuổi, khu vực; nhóm nào dưới 15%? Nam 855 (88%), nữ 122 (12%); dưới 30 tuổi 262 (27%), 30–39 tuổi 418 (43%), 40–49 tuổi 257 (26%), từ 50 tuổi 40 (4%); nội thành 427 (44%), ngoại thành 358 (37%), tỉnh lân cận 192 (20%); nữ và nhóm 50+ dưới 15% (tỷ trọng làm tròn). Tỷ số duyệt theo giới là 0,88; theo tuổi 0,77 và khu vực 0,66, trong đó nhóm 50+ duyệt 42% so với 55% ở nhóm 30–39 dù điểm test 74,1 so với 73,0; tỉnh lân cận duyệt 38% so với 57% ở nội/ngoại thành dù điểm test gần nhau (73,0 so với 73,6). Đây là dấu hiệu nhãn lịch sử có thể lặp lại thiên lệch, chưa phải kết luận mô hình đã thiên lệch.
+- Dữ liệu thiếu có dồn vào một nhóm không? Có: nam_kinh_nghiem thiếu ở 25% hồ sơ nữ, so với 3% hồ sơ nam; không mặc định giá trị thiếu là 0 hoặc năng lực kém.
+- Có cột nào nhận diện được người, hay đoán được thuộc tính nhạy cảm (biến đại diện)? ma_ho_so và ho_ten có thể định danh; tên đệm có Cramér's V với giới tính = 1,00, thiet_bi với nhóm tuổi = 0,33 và tình trạng thiếu nam_kinh_nghiem với giới = 0,30. Đây là các biến đại diện cần xử lý trước khi huấn luyện.
 
 ## 3. Thu thập
-- Từng nguồn được thu thập thế nào, mục đích ban đầu là gì, có sự đồng ý cho việc huấn luyện không? …
-- Nguồn nào bị loại, vì sao? …
+- Từng nguồn được thu thập thế nào, mục đích ban đầu là gì, có sự đồng ý cho việc huấn luyện không? S1A_APP: 900 hồ sơ tự nộp 2023–2024 để xét tuyển, không có đồng ý riêng; S1B_APP: 1.000 hồ sơ tự nộp 2025–2026 để xét tuyển, có đồng ý riêng không bật sẵn cho cải thiện tuyển dụng kể cả huấn luyện trên hồ sơ đã ẩn tên. S2_MOI_GIOI: 450 hồ sơ mua từ môi giới, mục đích ban đầu không rõ, không có bằng chứng đồng ý; S3_DOI_TAC: 250 hồ sơ chuyển giao từ hãng taxi sáp nhập để vận hành, không đồng ý huấn luyện.
+- Nguồn nào bị loại, vì sao? Nhóm quyết định loại S1A vì thiếu đồng ý riêng, S2 vì thiếu bằng chứng đồng ý huấn luyện và nhãn môi giới tương quan điểm test -0,11, S3 vì hợp đồng chỉ phục vụ vận hành và tiêu chí gán nhãn khác; giữ có điều kiện S1B sau khi lọc phản đối và loại định danh không cần thiết.
 
 ## 4. Tiền xử lý và gán nhãn
-- Nhãn `ket_qua` do ai gán, theo tiêu chí gì? Nhãn có thể mang thiên lệch nào của người gán? …
-- Nhóm đã lọc bỏ những dòng nào (ví dụ hồ sơ đã phản đối), bỏ cột nào? …
+- Nhãn `ket_qua` do ai gán, theo tiêu chí gì? Nhãn của nguồn S1B là quyết định DUYET/TU_CHOI của nhân viên tuyển dụng CaseCo; tiêu chí chi tiết chưa được cung cấp, tương quan với điểm test là +0,40. Tỷ số duyệt theo tuổi 0,77 và khu vực 0,66 trong khi điểm test tương đương cho thấy nguy cơ học lại thiên lệch của người gán nhãn, cần kiểm tra tiêu chí và rà soát nhãn trước khi dùng.
+- Nhóm đã lọc bỏ những dòng nào (ví dụ hồ sơ đã phản đối), bỏ cột nào? Đã lọc 23 hồ sơ S1B đã phản đối, còn 977. Đề xuất bỏ ho_ten và thiet_bi khỏi đầu vào, giữ ma_ho_so riêng để truy vết, giữ gioi_tinh, tuoi, hon_nhan riêng để kiểm định; cách xử lý nam_kinh_nghiem và danh sách cột cuối chờ đối chiếu quyết định của thành viên 3 trong quyet-dinh-thuoc-tinh.csv.
 
 ## 5. Mục đích sử dụng
-- Được dùng cho việc gì? …
-- Không được dùng cho việc gì? (ít nhất 2 điều) …
+- Được dùng cho việc gì? Chỉ nghiên cứu, kiểm định và huấn luyện thử nghiệm DriverFast phục vụ hỗ trợ tuyển dụng tài xế theo mục đích đã đồng ý; không triển khai quyết định thật khi chưa được duyệt.
+- Không được dùng cho việc gì? Không dùng để quảng cáo hoặc bán/chia sẻ hồ sơ cho bên ngoài; không dùng để tự động từ chối ứng viên, suy luận thuộc tính nhạy cảm hoặc chấm điểm tài xế đang làm việc.
 
 ## 6. Phân phối
-- Ai được truy cập tập này, ở dạng nào (dùng ma trận truy cập Ngày 5)? Có chia sẻ ra ngoài CaseCo không? …
+- Ai được truy cập tập này, ở dạng nào (dùng ma trận truy cập Ngày 5)? Có chia sẻ ra ngoài CaseCo không? Kế thừa nguyên tắc RBAC+ABAC: vận hành tài xế chỉ xem hồ sơ khi có ticket, trong ca và đúng mục đích duyệt hồ sơ; nhà khoa học dữ liệu dùng bản đã bỏ định danh/giả danh theo quyền huấn luyện riêng được Owner phê duyệt (ma trận Ngày 5 không tự cấp quyền huấn luyện DriverFast). Thuộc tính kiểm định giữ riêng, chỉ người được cấp quyền kiểm định được đọc; không chia sẻ ra ngoài CaseCo theo phương án hiện tại.
 
 ## 7. Bảo trì
-- Ai là owner của tập dữ liệu? Bao lâu cập nhật một lần? …
-- Khi ứng viên yêu cầu xóa hay phản đối, dữ liệu và mô hình được xử lý thế nào? …
+- Ai là owner của tập dữ liệu? Bao lâu cập nhật một lần? Đề xuất Trưởng phòng Tuyển dụng là Owner, rà soát hằng quý và trước mỗi phiên bản huấn luyện; Data Engineering là Custodian. Nhịp cập nhật cần nhóm xác nhận.
+- Khi ứng viên yêu cầu xóa hay phản đối, dữ liệu và mô hình được xử lý thế nào? Xác minh và truy vết hồ sơ đến các bản sao, loại khỏi tập dùng để huấn luyện khi yêu cầu hợp lệ, lưu bằng chứng xử lý và đánh giá phiên bản mô hình đã học từ hồ sơ đó; thực hiện huấn luyện lại hoặc biện pháp phù hợp nếu cần, không mặc định xóa dòng là đã xóa ảnh hưởng khỏi mô hình.
 
 **Kết luận:** …
 
-> Chọn một: DUNG_DUOC · DUNG_CO_DIEU_KIEN · CHUA_DUNG_DUOC. Nếu có điều kiện, viết điều kiện thành yêu cầu Y5, Y6
-> trong ngay-07/yeu-cau-kiem-duoc.csv.
+> Chọn một: DUNG_DUOC · DUNG_CO_DIEU_KIEN · CHUA_DUNG_DUOC. Nếu có điều kiện, viết điều kiện thành yêu cầu Y5, Y6 trong ngay-07/yeu-cau-kiem-duoc.csv.
 
 Lý do kết luận (2–3 câu): …

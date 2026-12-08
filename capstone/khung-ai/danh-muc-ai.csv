@@ -1,2 +1,16 @@
 ma,he_thong,la_ai,muc_dich,du_lieu,loai_quyet_dinh,nguoi_bi_anh_huong,muc_tac_dong,nguoi_can_thiep,owner,shadow_ai,muc_rui_ro_luat,ly_do_phan_loai
-A01,Ước tính thời gian đến (ETA),CO,…,…,…,…,…,…,…,KHONG,…,…
+A01,Ước tính thời gian đến (ETA),CO,Dự báo thời gian đến; theo dõi độ trễ theo vùng,18 tháng hành trình; giờ; tuyến; thời tiết,HO_TRO,Khách hàng; tài xế,TRUNG_BINH,Giám đốc Vận hành,Giám đốc Vận hành,KHONG,,
+A02,Giá cao điểm,KHONG,"Nhân hệ số 1,5 theo quy tắc cung cầu",Số yêu cầu; số tài xế rảnh,,,,,,KHONG,KHONG_AP_DUNG,"Quy tắc cố định F02, không phải AI theo quy ước của Lab."
+A03,Gợi ý điểm đến,CO,Xếp hạng gợi ý điểm đến cho từng khách; theo dõi tỷ lệ chọn,Lịch sử chuyến,HO_TRO,Khách hàng,TRUNG_BINH,Giám đốc Sản phẩm,Giám đốc Sản phẩm,KHONG,,
+A04,Khóa tài khoản sau 5 lần nhập sai mật khẩu,KHONG,Khóa 30 phút theo số lần nhập sai,Số lần nhập sai,,,,,,KHONG,KHONG_AP_DUNG,Quy tắc cố định F04.
+A05,Phát hiện cuốc xe gian lận,CO,Chấm điểm bất thường; hỗ trợ rà soát cuốc bị tạm giữ tiền,GPS; thời gian; thanh toán; mã tài xế,HO_TRO,Tài xế; khách hàng,CAO,Trưởng bộ phận Quản lý rủi ro,Trưởng bộ phận Quản lý rủi ro,KHONG,,
+A06,Chatbot CSKH,CO,Soạn câu trả lời mẫu; trả lời tự động ngoài giờ; hỗ trợ tài xế hỏi về thu nhập,Kho câu hỏi; hội thoại; số điện thoại; mã tài xế,TU_DONG,Khách hàng; tài xế,TRUNG_BINH,Trưởng phòng Chăm sóc khách hàng,Trưởng phòng Chăm sóc khách hàng,KHONG,,
+A07,Từ chối hồ sơ tài xế trên 60 tuổi,KHONG,Tự loại hồ sơ theo ngưỡng năm sinh đã lập trình,Ngày sinh,,,,,,KHONG,KHONG_AP_DUNG,Quy tắc cố định F07; vẫn cần rà soát nguy cơ phân biệt đối xử.
+A08,Điểm an toàn lái xe (SafeScore),CO,Chấm điểm an toàn; xếp chuyến; xem điểm theo ca; mục đích xét thưởng/kỷ luật trong khảo sát phải dừng theo DPIA Ngày 6,Phanh gấp; tăng tốc; tốc độ; mã tài xế,HO_TRO,Tài xế,CAO,Giám đốc Vận hành Tài xế,Giám đốc Vận hành Tài xế,KHONG,,
+A09,Thưởng tài xế đủ 40 chuyến mỗi tuần,KHONG,Đếm chuyến và cộng thưởng cố định,Số chuyến,,,,,,KHONG,KHONG_AP_DUNG,Quy tắc cố định F09.
+A10,DriverFast (đề xuất),CO,Lọc nhanh hồ sơ trước khi gọi phỏng vấn,Hồ sơ tuyển dụng; điểm test; quyết định duyệt/từ chối lịch sử; thuộc tính đầu vào chờ nhóm chốt,HO_TRO,Ứng viên tài xế,CAO,Trưởng phòng Tuyển dụng tài xế,Trưởng phòng Tuyển dụng tài xế,KHONG,,
+A11,FaceCheck,CO,Xác thực tài xế đầu ca; tạm khóa sau 2 lần không khớp theo DPIA Ngày 6,Ảnh khuôn mặt; ảnh CCCD; vector; kết quả khớp; mã tài xế,TU_DONG,Tài xế,CAO,Giám đốc Vận hành Tài xế,Giám đốc Vận hành Tài xế,KHONG,,
+A12,Trợ lý lập trình dạng tiện ích trình duyệt,CO,Gợi ý mã nguồn hằng ngày,Mã nội bộ; đôi khi có chuỗi kết nối CSDL,HO_TRO,Nhân viên; khách hàng nếu thông tin bị lộ,CAO,Giám đốc An toàn thông tin,Giám đốc An toàn thông tin,CO,,
+A13,ChatMau (bản web miễn phí),CO,Viết quảng cáo; tóm tắt phản hồi khách hằng ngày,Phản hồi kèm tên và số điện thoại,HO_TRO,Khách hàng,CAO,Trưởng Marketing,Trưởng Marketing,CO,,
+A14,Trình dịch AI trực tuyến,CO,Dịch hợp đồng hằng tuần,Toàn văn hợp đồng; thông tin đối tác,HO_TRO,Đối tác; người có thông tin trong hợp đồng,CAO,Trưởng ban Pháp chế,Trưởng ban Pháp chế,CO,,
+A15,Ghi biên bản họp tự động (bản dùng thử),CO,Ghi âm và tóm tắt cuộc họp hằng tuần,Ghi âm họp; thông tin nhân sự,HO_TRO,Nhân viên,CAO,Trưởng phòng Nhân sự,Trưởng phòng Nhân sự,CO,,
