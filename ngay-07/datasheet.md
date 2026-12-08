@@ -34,8 +34,13 @@
 - Ai là owner của tập dữ liệu? Bao lâu cập nhật một lần? Đề xuất Trưởng phòng Tuyển dụng là Owner, rà soát hằng quý và trước mỗi phiên bản huấn luyện; Data Engineering là Custodian. Nhịp cập nhật cần nhóm xác nhận.
 - Khi ứng viên yêu cầu xóa hay phản đối, dữ liệu và mô hình được xử lý thế nào? Xác minh và truy vết hồ sơ đến các bản sao, loại khỏi tập dùng để huấn luyện khi yêu cầu hợp lệ, lưu bằng chứng xử lý và đánh giá phiên bản mô hình đã học từ hồ sơ đó; thực hiện huấn luyện lại hoặc biện pháp phù hợp nếu cần, không mặc định xóa dòng là đã xóa ảnh hưởng khỏi mô hình.
 
-**Kết luận:** …
+**Kết luận:** DUNG_CO_DIEU_KIEN
 
-> Chọn một: DUNG_DUOC · DUNG_CO_DIEU_KIEN · CHUA_DUNG_DUOC. Nếu có điều kiện, viết điều kiện thành yêu cầu Y5, Y6 trong ngay-07/yeu-cau-kiem-duoc.csv.
+**Trạng thái:** `uscalurn` xác nhận kết luận và Y5–Y6 cho phần được giao trong Lab ngày 08/12/2026. [Phạm vi xác nhận](lab-7.md).
 
-Lý do kết luận (2–3 câu): …
+S1B_APP có đồng ý riêng cho huấn luyện trên hồ sơ đã ẩn tên theo mô tả nguồn và còn 977 hồ sơ sau khi loại 23 phản đối. Nữ chiếm 12%, nhóm 50+ chiếm 4%, tỷ số duyệt lịch sử theo tuổi và vùng là 0,77 và 0,66, còn kinh nghiệm thiếu ở 25% hồ sơ nữ và 3% hồ sơ nam. Tên đệm, thiết bị và tình trạng thiếu kinh nghiệm mang tín hiệu đại diện, trong khi nhãn do nhân viên tuyển dụng gán có thể lặp lại thiên lệch và chưa có kết quả kiểm định mô hình. Xem [số liệu](../ket-qua/so-lieu-datasheet.md) và [vai trò thuộc tính](quyet-dinh-thuoc-tinh.csv).
+
+- **Nghiên cứu và đánh giá thử:** Phân tích dữ liệu giả lập trong môi trường kiểm soát để kiểm tra nguồn, nhãn và mức đại diện.
+- **Huấn luyện:** Chỉ xem xét huấn luyện thử sau khi owner duyệt datasheet và đạt Y5–Y6. Tách khóa truy vết và tập `KIEM_DINH` khỏi đầu vào. Chỉ dùng các cột `DAC_TRUNG` đã được duyệt. Xem [Y5–Y6](yeu-cau-kiem-duoc.csv).
+- **Triển khai:** Chưa đủ bằng chứng để phát hành. Cần kiểm định phiên bản trên tập độc lập, kiểm công bằng, minh bạch, giám sát và xử lý khiếu nại theo Y1–Y4, rồi có phê duyệt riêng.
+- **Tuyển dụng thật:** Chưa có quyền dùng kết quả cho quyết định tuyển dụng. Nếu được duyệt sau này, kết quả chỉ hỗ trợ người có quyền xem lại và quyết định cuối. Cấm tự động từ chối ứng viên.

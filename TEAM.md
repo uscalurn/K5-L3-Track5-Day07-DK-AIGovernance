@@ -7,12 +7,11 @@
 ## Thành viên
 
 Trên fork công khai, chỉ dùng tên GitHub. Để trống họ tên và MSSV. Ghi phần việc ở Lab 7 và capstone vào cột Phân công.
-
-| STT | Tên GitHub         | Họ và tên        | MSSV        | Phân công                                                                                                                                                                                   |
-| --: | ------------------- | ------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|   1 | `uscalurn`        | Nguyễn Minh Nhân  | 2A202603723 | Nhóm trưởng, điều phối và nộp bài. Nguồn gốc, kết luận Lab A, phân loại theo Luật 134 và tổng hợp Charter.                                                                 |
-|   2 | `nguyenquangtiep` | Nguyễn Quang Tiệp | 2A202603946 | Datasheet DriverFast, khảo sát và Shadow AI, câu 1–2 trong ghi chép. Đóng góp vòng đời AI, kiểm soát mới và quy tắc duyệt datasheet vào Charter.                           |
-|   3 | `NguyenQuangDao`  | Nguyễn Quang Đạo | 2A202603614 | Biến đại diện và thuộc tính, sổ rủi ro, câu 3–4 và câu hỏi Ngày 8 trong ghi chép. Đóng góp thuộc tính kiểm định, danh mục ưu tiên và yêu cầu OECD vào Charter. |
+| STT | Tên GitHub | Họ và tên | MSSV | Phân công |
+|---:|---|---|---|---|
+| 1 | `uscalurn` | Nguyễn Minh Nhân | 2A202603723 | Nhóm trưởng, điều phối và nộp bài. Nguồn gốc, phân tích sáu sự cố AI, kết luận Lab A, Y5–Y6, phân loại theo Luật 134 và tổng hợp Charter. |
+| 2 | `nguyenquangtiep` | Nguyễn Quang Tiệp | 2A202603946 | Datasheet DriverFast, khảo sát và Shadow AI, câu 1–2 trong ghi chép. Đóng góp vòng đời AI, kiểm soát mới và quy tắc duyệt datasheet vào Charter. |
+| 3 | `NguyenQuangDao` | Nguyễn Quang Đạo | 2A202603614 | Biến đại diện và thuộc tính, Y1–Y4, sổ rủi ro, câu 3–4 và câu hỏi Ngày 8 trong ghi chép. Đóng góp thuộc tính kiểm định, danh mục ưu tiên và yêu cầu OECD vào Charter. |
 
 ## Vai trong ba chu trình và Lab 7
 
@@ -26,13 +25,6 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON, Markdow
 | Lab 7 · phân công theo từng bước trong [PHAN-CONG.md](PHAN-CONG.md) |                     |                     |                     |
 
 ## INDIVIDUAL
-
-Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
-
-### @ten-github
-
-- Việc đã làm:
-- Điều học được:
 
 ### @uscalurn
 
