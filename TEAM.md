@@ -11,18 +11,18 @@ Trên fork công khai, chỉ dùng tên GitHub. Để trống họ tên và MSSV
 |---:|---|---|---|---|
 | 1 | `uscalurn` | Nguyễn Minh Nhân | 2A202603723 | Nhóm trưởng, điều phối và nộp bài. Nguồn gốc, phân tích sáu sự cố AI, kết luận Lab A, Y5–Y6, phân loại theo Luật 134 và tổng hợp Charter. |
 | 2 | `nguyenquangtiep` | Nguyễn Quang Tiệp | 2A202603946 | Datasheet DriverFast, khảo sát và Shadow AI, câu 1–2 trong ghi chép. Đóng góp vòng đời AI, kiểm soát mới và quy tắc duyệt datasheet vào Charter. |
-| 3 | `NguyenQuangDao` | | | Biến đại diện và thuộc tính, Y1–Y4, sổ rủi ro, câu 3–4 và câu hỏi Ngày 8 trong ghi chép. Đóng góp thuộc tính kiểm định, danh mục ưu tiên và yêu cầu OECD vào Charter. |
+| 3 | `NguyenQuangDao` |Nguyễn Quang Đạo |2A202603614 | Biến đại diện và thuộc tính, Y1–Y4, sổ rủi ro, câu 3–4 và câu hỏi Ngày 8 trong ghi chép. Đóng góp thuộc tính kiểm định, danh mục ưu tiên và yêu cầu OECD vào Charter. |
 
 ## Vai trong ba chu trình và Lab 7
 
 Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON, Markdown), **Người đọc** (đọc to mô tả nguồn và sự cố, giữ giờ, đối chiếu khái niệm trên slide), **Người chạy** (chạy script, ghi kết quả vào `ngay-07/lab-7.md`).
 
-| Phần                                                                    | Người gõ         | Người đọc       | Người chạy       |
-| ------------------------------------------------------------------------ | ------------------- | ------------------- | ------------------- |
+| Phần                                                                | Người gõ          | Người đọc         | Người chạy        |
+| ------------------------------------------------------------------- | ----------------- | ----------------- | ----------------- |
 | Chu trình 1 · vòng đời AI                                           | `nguyenquangtiep` | `NguyenQuangDao`  | `uscalurn`        |
-| Chu trình 2 · rủi ro AI                                               | `uscalurn`        | `nguyenquangtiep` | `NguyenQuangDao`  |
-| Chu trình 3 · yêu cầu kiểm được                                  | `NguyenQuangDao`  | `uscalurn`        | `nguyenquangtiep` |
-| Lab 7 · phân công theo từng bước trong [PHAN-CONG.md](PHAN-CONG.md) |                     |                     |                     |
+| Chu trình 2 · rủi ro AI                                             | `uscalurn`        | `nguyenquangtiep` | `NguyenQuangDao`  |
+| Chu trình 3 · yêu cầu kiểm được                                     | `NguyenQuangDao`  | `uscalurn`        | `nguyenquangtiep` |
+| Lab 7 · phân công theo từng bước trong [PHAN-CONG.md](PHAN-CONG.md) |                   |                   |                   |
 
 ## INDIVIDUAL
 
