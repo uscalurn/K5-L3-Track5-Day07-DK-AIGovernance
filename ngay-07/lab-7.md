@@ -7,11 +7,21 @@
 
 1. Nguồn dữ liệu nào nhóm tranh luận lâu nhất trước khi quyết định? Điều gì làm nhóm chốt?
 
-- S2_MOI_GIOI là nguồn cần đặc biệt lưu ý vì có 450 hồ sơ mua từ môi giới, không có bằng chứng đồng ý cho huấn luyện và tương quan giữa điểm test với nhãn duyệt là -0,11. Nhóm quyết định loại nguồn này do không bảo đảm cơ sở sử dụng và độ tin cậy của nhãn.
+- Nhóm tranh luận lâu nhất về nguồn S2_MOI_GIOI gồm 450 hồ sơ mua từ môi giới. Yếu tố khiến nhóm chốt loại nguồn này là không có bằng chứng đồng ý cho mục đích huấn luyện, đồng thời tương quan giữa điểm test và nhãn duyệt chỉ đạt -0,11, cho thấy độ tin cậy của nhãn cần được xem xét lại.
 
 2. Số liệu nào trong ket-qua/so-lieu-datasheet.md làm nhóm bất ngờ nhất, và nó thay đổi quyết định nào?
 
-- Tỷ số duyệt theo khu vực chỉ đạt 0,66. Tỷ lệ duyệt của ứng viên tỉnh lân cận là 38%, trong khi nội thành và ngoại thành đều đạt 57%, dù điểm test trung bình gần tương đương (73,0 so với 73,6). Điều này cho thấy nguy cơ mô hình học lại thiên lệch từ nhãn lịch sử, cần rà soát nhãn và kiểm định công bằng theo khu vực trước khi huấn luyện.
+- Số liệu khiến nhóm bất ngờ nhất là tỷ số duyệt
+  theo khu vực chỉ đạt 0,66. Ứng viên tỉnh lân cận
+  có tỷ lệ duyệt 38%, trong khi nội thành và ngoại
+  thành đều đạt 57%, dù điểm test gần tương đương
+  (73,0 so với 73,6).
+
+  Sau khi xem số liệu, nhóm quyết định chuyển
+  khu_vuc từ DAC_TRUNG sang KIEM_DINH để tránh
+  mô hình học lại thiên lệch địa lý từ nhãn lịch sử.
+  Đồng thời bổ sung nhóm tỉnh lân cận vào yêu cầu
+  rà nhãn độc lập Y6 trước khi huấn luyện.
 
 3. Bỏ cột `gioi_tinh` có làm mô hình hết thiên lệch theo giới không? Dẫn một con số để trả lời.
 
@@ -81,3 +91,12 @@ AI hỗ trợ phân tích, soạn thảo và đề xuất kiểm soát. Nội du
 Kết quả: 11/11 lệnh kiểm tra Ngày 7 đạt, bao gồm Lab 7 và Capstone.
 
 - **Lượt sửa và rà soát của `NguyenQuangDao`:** AI hỗ trợ rà soát và đề xuất chỉnh sửa cho các tệp thuộc phần `NguyenQuangDao` (`ngay-07/yeu-cau-kiem-duoc.csv` Y1–Y4, `ngay-07/quyet-dinh-thuoc-tinh.csv`, `ngay-07/risk-register.csv` R01–R11, câu 3–4 & câu hỏi Ngày 8 trong `ngay-07/lab-7.md`, các mục cá nhân trong `capstone/van-hanh/charter-v0.md` và `TEAM.md`), đối chiếu trực tiếp với `du-lieu/*`, `ket-qua/so-lieu-datasheet.md`, `docs/handouts/18-huong-dan-lab-7.md`, trích dẫn DPIA Ngày 6 (`e914098`), Luật 134/2025/QH15 (Điều 11 khoản 1, 5) và NĐ 142/2026/NĐ-CP (Điều 6, 9). Phần sửa này **chờ `NguyenQuangDao` tự kiểm tra, đối chiếu slide Ngày 7 (không có tệp slide trong repo) và tự xác nhận**; việc đọc chéo chính thức của `NguyenQuangDao` đối với Y5–Y6, sáu sự cố (`su-co.csv`), phân loại luật (`danh-muc-ai.csv`) và phần của `nguyenquangtiep` cũng **đang chờ xác nhận** (lưu ý khi đọc chéo: kiểm tra lại S5 trong `su-co.csv` về `CONFABULATION` vs `RMF_VALID_RELIABLE` theo slide Ngày 7, và các giả định nhận biết AI / trạng thái DPIA chờ phê duyệt trong `danh-muc-ai.csv`).
+
+#### Rà soát audit – phần @nguyenquangtiep
+
+- Đối chiếu K1–K8, M1–M2, 14 phản hồi khảo sát và 4 Shadow AI với dữ liệu gốc; đồng ý với cách phân loại và ánh xạ hiện tại.
+- Datasheet khớp số liệu 977 hồ sơ và quyết định 15 thuộc tính. Chưa có bằng chứng hoàn thành tiền xử lý hoặc phê duyệt huấn luyện.
+- Đã điều chỉnh A06, A08, A10, A11 theo khảo sát và DPIA Ngày 6; phân biệt thiết kế gốc, điều kiện đề xuất và trạng thái thực tế.
+- Đồng ý với Y5–Y6 là điều kiện trước huấn luyện, nhưng không thay thế kiểm định công bằng theo Y1.
+- Đồng ý với hướng kiểm soát sáu sự cố AI; mức rủi ro pháp lý còn phụ thuộc vào phạm vi và giả định sử dụng, cần nhóm trưởng xác nhận.
+- ChatGPT hỗ trợ phân tích audit, đối chiếu nguồn và đề xuất chỉnh sửa. Thành viên chịu trách nhiệm kiểm chứng nội dung trước khi chốt.

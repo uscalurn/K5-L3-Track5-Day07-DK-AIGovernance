@@ -1,6 +1,6 @@
 # Datasheet: tập huấn luyện mô hình DriverFast
 
-> Số liệu lấy từ ket-qua/so-lieu-datasheet.md sau khi nhóm trưởng chốt nguồn. Chờ thành viên 3 chốt thuộc tính và nhóm trưởng chốt kết luận.
+> Số liệu lấy từ [ket-qua/so-lieu-datasheet.md](../ket-qua/so-lieu-datasheet.md) sau khi lọc nguồn và hồ sơ phản đối; vai trò 15 cột đã được ghi trong [quyet-dinh-thuoc-tinh.csv](quyet-dinh-thuoc-tinh.csv). Đây là quyết định thiết kế cho v0, chưa phải bằng chứng hoàn thành tiền xử lý, cấp quyền hoặc phê duyệt huấn luyện.
 
 **Nhóm:** DK
 **Phiên bản tập dữ liệu:** v0 – S1B_APP (2025–2026), 977 hồ sơ sau lọc, ngày lập 08/12/2026.
@@ -17,21 +17,21 @@
 
 ## 3. Thu thập
 - Từng nguồn được thu thập thế nào, mục đích ban đầu là gì, có sự đồng ý cho việc huấn luyện không? S1A_APP: 900 hồ sơ tự nộp 2023–2024 để xét tuyển, không có đồng ý riêng; S1B_APP: 1.000 hồ sơ tự nộp 2025–2026 để xét tuyển, có đồng ý riêng không bật sẵn cho cải thiện tuyển dụng kể cả huấn luyện trên hồ sơ đã ẩn tên. S2_MOI_GIOI: 450 hồ sơ mua từ môi giới, mục đích ban đầu không rõ, không có bằng chứng đồng ý; S3_DOI_TAC: 250 hồ sơ chuyển giao từ hãng taxi sáp nhập để vận hành, không đồng ý huấn luyện.
-- Nguồn nào bị loại, vì sao? Nhóm quyết định loại S1A vì thiếu đồng ý riêng, S2 vì thiếu bằng chứng đồng ý huấn luyện và nhãn môi giới tương quan điểm test -0,11, S3 vì hợp đồng chỉ phục vụ vận hành và tiêu chí gán nhãn khác; giữ có điều kiện S1B sau khi lọc phản đối và loại định danh không cần thiết.
+- Nguồn nào bị loại, vì sao? Nhóm quyết định loại S1A vì thiếu đồng ý riêng, S2 vì thiếu bằng chứng đồng ý huấn luyện và nhãn môi giới tương quan điểm test -0,11, S3 vì hợp đồng chỉ phục vụ vận hành và tiêu chí gán nhãn khác; giữ có điều kiện S1B: checker đã lọc phản đối; việc ẩn tên, loại định danh khỏi đầu vào và đối soát bằng chứng đồng ý từng hồ sơ vẫn phải kiểm chứng trước huấn luyện (Y5).
 
 ## 4. Tiền xử lý và gán nhãn
 - Nhãn `ket_qua` do ai gán, theo tiêu chí gì? Nhãn của nguồn S1B là quyết định DUYET/TU_CHOI của nhân viên tuyển dụng CaseCo; tiêu chí chi tiết chưa được cung cấp, tương quan với điểm test là +0,40. Tỷ số duyệt theo tuổi 0,77 và khu vực 0,66 trong khi điểm test tương đương cho thấy nguy cơ học lại thiên lệch của người gán nhãn, cần kiểm tra tiêu chí và rà soát nhãn trước khi dùng.
-- Nhóm đã lọc bỏ những dòng nào (ví dụ hồ sơ đã phản đối), bỏ cột nào? Đã lọc 23 hồ sơ S1B đã phản đối, còn 977. Đề xuất bỏ ho_ten và thiet_bi khỏi đầu vào, giữ ma_ho_so riêng để truy vết, giữ gioi_tinh, tuoi, hon_nhan riêng để kiểm định; cách xử lý nam_kinh_nghiem và danh sách cột cuối chờ đối chiếu quyết định của thành viên 3 trong quyet-dinh-thuoc-tinh.csv.
+- Nhóm đã lọc bỏ những dòng nào (ví dụ hồ sơ đã phản đối), bỏ cột nào? Checker đã loại ba nguồn S1A_APP, S2_MOI_GIOI, S3_DOI_TAC và 23 hồ sơ phản đối thuộc S1B_APP, còn 977 hồ sơ dùng để thống kê. Quyết định thuộc tính v0: `KHOA` = `ma_ho_so`; `NHAN` = `ket_qua`; `DAC_TRUNG` = `loai_xe`, `so_vi_pham`, `diem_bai_test`; `KIEM_DINH` = `tuoi`, `gioi_tinh`, `khu_vuc`, `hon_nhan`; `BO` = `nguon`, `nam`, `ho_ten`, `thiet_bi`, `nam_kinh_nghiem`, `phan_doi_huan_luyen` (không đưa vào tập mô hình). Cột nguồn và phản đối vẫn cần trong hồ sơ đối soát được cấp quyền; chưa có bằng chứng pipeline đã ẩn tên, tách khóa/tập kiểm định, áp dụng schema 3 đặc trưng hoặc rà lại nhãn độc lập; phải kiểm chứng Y5–Y6 trước huấn luyện.
 
 ## 5. Mục đích sử dụng
-- Được dùng cho việc gì? Chỉ nghiên cứu, kiểm định và huấn luyện thử nghiệm DriverFast phục vụ hỗ trợ tuyển dụng tài xế theo mục đích đã đồng ý; không triển khai quyết định thật khi chưa được duyệt.
+- Được dùng cho việc gì? Dữ liệu giả lập hiện dùng để phân tích nguồn, chất lượng và công bằng trong Lab. Huấn luyện thử DriverFast để hỗ trợ tuyển dụng chỉ được xem xét sau khi Owner phê duyệt quyền, datasheet và bằng chứng Y5–Y6 đạt; triển khai và sử dụng cho quyết định tuyển dụng thật cần kiểm định Y1–Y4 và phê duyệt riêng. Kết luận DUNG_CO_DIEU_KIEN không cấp quyền huấn luyện hay triển khai.
 - Không được dùng cho việc gì? Không dùng để quảng cáo hoặc bán/chia sẻ hồ sơ cho bên ngoài; không dùng để tự động từ chối ứng viên, suy luận thuộc tính nhạy cảm hoặc chấm điểm tài xế đang làm việc.
 
 ## 6. Phân phối
-- Ai được truy cập tập này, ở dạng nào (dùng ma trận truy cập Ngày 5)? Có chia sẻ ra ngoài CaseCo không? Kế thừa nguyên tắc RBAC+ABAC: vận hành tài xế chỉ xem hồ sơ khi có ticket, trong ca và đúng mục đích duyệt hồ sơ; nhà khoa học dữ liệu dùng bản đã bỏ định danh/giả danh theo quyền huấn luyện riêng được Owner phê duyệt (ma trận Ngày 5 không tự cấp quyền huấn luyện DriverFast). Thuộc tính kiểm định giữ riêng, chỉ người được cấp quyền kiểm định được đọc; không chia sẻ ra ngoài CaseCo theo phương án hiện tại.
+- Ai được truy cập tập này, ở dạng nào (dùng ma trận truy cập Ngày 5)? Có chia sẻ ra ngoài CaseCo không? Kế thừa RBAC+ABAC và phân loại từng trường: vận hành tài xế chỉ xem hồ sơ đúng mục đích được cấp, theo ticket và trong ca nếu thuộc quyền tương ứng; không suy từ quyền vận hành sang quyền huấn luyện. Trưởng phòng Tuyển dụng tài xế phê duyệt riêng quyền theo mục đích với tham vấn Steward/DPO; Data Engineering thực thi và ghi nhật ký, không tự cấp quyền. Nhà khoa học dữ liệu chỉ được dùng tập đặc trưng và nhãn đã ẩn tên, xử lý theo lớp dữ liệu; trường `HAN_CHE` phải tổng hợp hoặc ẩn danh hóa theo Charter Ngày 5, không mặc định giả danh là đủ. Khóa truy vết và tập `KIEM_DINH` tách riêng, chỉ người được cấp quyền truy vết/kiểm định tương ứng truy cập; rà quyền trước từng phiên bản và định kỳ theo Charter. Không chia sẻ ra ngoài CaseCo. Đây là yêu cầu thiết kế, chưa có bằng chứng đã cấp quyền hoặc thực thi.
 
 ## 7. Bảo trì
-- Ai là owner của tập dữ liệu? Bao lâu cập nhật một lần? Đề xuất Trưởng phòng Tuyển dụng là Owner, rà soát hằng quý và trước mỗi phiên bản huấn luyện; Data Engineering là Custodian. Nhịp cập nhật cần nhóm xác nhận.
+- Ai là owner của tập dữ liệu? Bao lâu cập nhật một lần? Trưởng phòng Tuyển dụng tài xế là chức danh Owner thống nhất với danh mục và Y1–Y6; Data Engineering là Custodian. Đề xuất rà soát hằng quý và trước mỗi phiên bản huấn luyện, cập nhật bằng chứng đồng ý, phản đối, nhãn và quyền; nhịp cập nhật cần Owner xác nhận.
 - Khi ứng viên yêu cầu xóa hay phản đối, dữ liệu và mô hình được xử lý thế nào? Xác minh và truy vết hồ sơ đến các bản sao, loại khỏi tập dùng để huấn luyện khi yêu cầu hợp lệ, lưu bằng chứng xử lý và đánh giá phiên bản mô hình đã học từ hồ sơ đó; thực hiện huấn luyện lại hoặc biện pháp phù hợp nếu cần, không mặc định xóa dòng là đã xóa ảnh hưởng khỏi mô hình.
 
 **Kết luận:** DUNG_CO_DIEU_KIEN
