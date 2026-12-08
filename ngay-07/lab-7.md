@@ -7,11 +7,11 @@
 
 1. Nguồn dữ liệu nào nhóm tranh luận lâu nhất trước khi quyết định? Điều gì làm nhóm chốt?
 
-- S2_MOI_GIOI là nguồn cần đặc biệt lưu ý vì có 450 hồ sơ mua từ môi giới, không có bằng chứng đồng ý cho huấn luyện và tương quan giữa điểm test với nhãn duyệt là -0,11. Nhóm quyết định loại nguồn này do không bảo đảm cơ sở sử dụng và độ tin cậy của nhãn.
+- Chưa có biên bản xác nhận nguồn được tranh luận lâu nhất. Quyết định ghi nhận được: loại S2_MOI_GIOI (450 hồ sơ) vì mục đích thu thập chưa rõ, thiếu bằng chứng đồng ý huấn luyện và nhãn có tương quan điểm test -0,11. Xem [quyết định nguồn](quyet-dinh-nguon.csv) và [số liệu](../ket-qua/so-lieu-datasheet.md). Thành viên cần xác nhận nguồn thực sự tranh luận lâu nhất và yếu tố chốt trong buổi.
 
 2. Số liệu nào trong ket-qua/so-lieu-datasheet.md làm nhóm bất ngờ nhất, và nó thay đổi quyết định nào?
 
-- Tỷ số duyệt theo khu vực chỉ đạt 0,66. Tỷ lệ duyệt của ứng viên tỉnh lân cận là 38%, trong khi nội thành và ngoại thành đều đạt 57%, dù điểm test trung bình gần tương đương (73,0 so với 73,6). Điều này cho thấy nguy cơ mô hình học lại thiên lệch từ nhãn lịch sử, cần rà soát nhãn và kiểm định công bằng theo khu vực trước khi huấn luyện.
+- Số liệu nổi bật là tỷ số duyệt theo khu vực 0,66: tỉnh lân cận duyệt 38% so với 57% ở nội/ngoại thành, dù điểm test trung bình 73,0 so với 73,6. Quyết định cuối được ghi rõ tại [bảng thuộc tính](quyet-dinh-thuoc-tinh.csv): `khu_vuc` là `KIEM_DINH`, không đưa vào mô hình; Y6 yêu cầu rà nhãn độc lập nhóm tỉnh lân cận cùng nữ và 50+. Đây là kết quả có căn cứ trong repo; chưa có biên bản xác nhận số liệu nào làm nhóm bất ngờ nhất hoặc quyết định trước đó đã thay đổi ra sao.
 
 3. Bỏ cột `gioi_tinh` có làm mô hình hết thiên lệch theo giới không? Dẫn một con số để trả lời.
 
@@ -79,3 +79,15 @@ Nguồn: [Danh mục AI](../capstone/khung-ai/danh-muc-ai.csv) · [Risk Register
 AI hỗ trợ phân tích, soạn thảo và đề xuất kiểm soát. Nội dung đã được kiểm tra kỹ thuật với dữ liệu gốc và tài liệu tham khảo; nhóm trưởng xác nhận phần việc cá nhân. Đọc chéo của các thành viên còn chờ cập nhật.
 
 Kết quả: 11/11 lệnh kiểm tra Ngày 7 đạt, bao gồm Lab 7 và Capstone.
+
+#### Rà soát audit – phần @nguyenquangtiep (bản đối chiếu có ChatGPT hỗ trợ)
+
+- Phạm vi hỗ trợ: ChatGPT đọc bản repo tại `a4c99c0` và ZIP tương ứng, đối chiếu audit, đề xuất sửa Datasheet mục 1–7, A06/A08/A10/A11, lý do khảo sát dòng 6, câu 1–2 và ba ý Charter được phân công. Không có xác nhận rằng thành viên đã tự đọc lại slide hoặc đồng ý với mọi đề xuất; cần người phụ trách kiểm chứng và ghi nhận kết quả đọc chéo thực tế.
+- Vòng đời: K1–K8 khớp [kiểm soát gốc](../du-lieu/kiem-soat.csv); M1/M2 bao phủ KIEM_DINH/GIAM_SAT theo [Handout 18](../docs/handouts/18-huong-dan-lab-7.md) và [vòng đời](vong-doi.csv). Đây là kiểm soát đề xuất, chưa phải bằng chứng đã vận hành.
+- Khảo sát: [14 phản hồi gốc](../du-lieu/khao-sat-ai.csv) và [bảng phân loại](khao-sat-phan-loai.csv) khớp 7 CHINH_THUC, 4 SHADOW (dòng 1/4/11/12), 2 TRUNG_LAP (9/13), 1 TRANH_LUAN (3). A12–A15 khớp danh mục; dòng 6 chỉ khớp danh mục, chưa xác minh trạng thái vận hành. A06 cần phân biệt soạn mẫu, tự trả lời và hỗ trợ tài xế; nguồn: F06 và khảo sát 5/7/13.
+- Datasheet: [số liệu](../ket-qua/so-lieu-datasheet.md) xác nhận 977 hồ sơ S1B sau loại 23 phản đối, tỷ số duyệt theo khu vực 0,66 và thiếu kinh nghiệm nữ 25%/nam 3%. [Bảng thuộc tính](quyet-dinh-thuoc-tinh.csv) xác định 3 DAC_TRUNG, 4 KIEM_DINH, 1 KHOA, 1 NHAN, 6 BO. Checker lọc dòng và tính thống kê, chưa chứng minh đã tạo tập huấn luyện theo schema.
+- Y5–Y6: nội dung tại [yêu cầu kiểm được](yeu-cau-kiem-duoc.csv) phù hợp với điều kiện nguồn và nhãn: Y5 đòi bằng chứng đồng ý từng hồ sơ, không phản đối, không có trường ngoài DAC_TRUNG; Y6 rà nhãn độc lập toàn bộ hồ sơ thuộc ít nhất một trong ba nhóm nữ/50+/tỉnh lân cận, không đếm trùng và không đạt nếu thiếu nhóm. Đồng tình về thiết kế; chưa có biên bản đối soát đồng ý, schema huấn luyện thực tế hoặc kết quả rà nhãn để kết luận đã đạt. Đây là đề xuất rà soát, không thay phê duyệt của Owner.
+- A08/A11: [DPIA Ngày 6 tại e914098](https://github.com/nguyenquangtiep/K5-L3-Track5-DAY06-ThreeThree-PrivacyLaw/blob/e914098/ngay-06/dpia.md) mô tả P2 tự đặt ưu tiên xếp chuyến, P1 khóa sau hai lần không khớp và đề xuất xác thực thay thế trước khi khóa, dừng toàn bộ P3/P4. Khảo sát 2 báo xét thưởng, dòng 9 chỉ xem điểm; không suy ra P3 đã dừng hoặc vẫn hoạt động từ quyết định DPIA. Đề nghị Người 3 rà R04/R05: xác thực trước khóa, tách báo cáo xét thưởng khỏi xem điểm và xác minh trạng thái dừng.
+- Phân loại luật: đối chiếu theo Handout 18, A06 giữ mức chung TRUNG_BINH cho kênh tự trả lời với giả định người dùng có thể nhầm AI; kênh chỉ dùng nội bộ có người duyệt là THAP nếu đủ điều kiện. A08/A10/A11 giữ mức luật THAP sơ bộ theo phạm vi và giả định đã ghi; chưa xác minh thông báo AI, trạng thái sử dụng và khả năng can thiệp. Đề nghị Người 1 xác nhận các giả định và đối chiếu văn bản chính thức; không coi mức tác động nội bộ CAO là mức luật CAO.
+- Chu trình 2: đối chiếu [sáu sự cố gốc](../du-lieu/su-co.csv) với [bảng phân loại](su-co.csv). Đồng tình về hướng kiểm soát thiên lệch nhãn S1, quy tắc cố định S2, chống lạm dụng S3, kiểm định an toàn S4, kiểm chứng câu trả lời S5 và căn cứ thu thập ảnh S6. Mức luật chỉ là phân loại kịch bản giả định Việt Nam, không phải kết luận pháp lý cho sự kiện thật; S3/S5 cần xác minh người dùng có thể không nhận ra AI, S4 cần đúng phạm vi VI.1, S6 cần xác minh mục đích/địa điểm và phạm vi danh mục. Chưa đọc lại đầy đủ văn bản luật gốc và hồ sơ sự cố, cần thành viên phụ trách xác nhận.
+- Câu 1–2: tài liệu chứng minh quyết định nguồn và vai trò thuộc tính, không chứng minh diễn biến tranh luận hoặc thay đổi quyết định. Thành viên cần bổ sung diễn biến thực tế sau khi xác nhận với nhóm. Không ghi nhận đọc chéo hoặc phê duyệt thay cho thành viên.
